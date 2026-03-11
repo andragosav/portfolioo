@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gosav Andra — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F5F0EA;--beige:#D4B8A0;--dark:#1A1714;--mid:#5C4E3D;--lbeige:#EDE5DA;--accent:#8B6F52;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--dark);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:18px 48px;background:rgba(245,240,234,0.93);backdrop-filter:blur(8px);border-bottom:1px solid rgba(212,184,160,0.3);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.1rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--dark);text-decoration:none;}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--mid);text-decoration:none;transition:color 0.3s;}
+.nav-links a:hover{color:var(--accent);}
+#hero{height:100vh;display:flex;align-items:flex-end;padding:0 48px 72px;position:relative;overflow:hidden;}
+.hero-inner{display:flex;align-items:flex-end;gap:60px;position:relative;z-index:2;}
+.hero-photo-wrap{flex-shrink:0;width:220px;height:220px;border-radius:50%;overflow:hidden;border:3px solid var(--beige);box-shadow:0 8px 40px rgba(0,0,0,0.12);opacity:0;animation:fadeUp 1s ease forwards 0.9s;}
+.hero-photo-wrap img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;}
+.hero-circle{position:absolute;width:460px;height:460px;background:var(--beige);border-radius:50%;top:50%;left:36%;transform:translate(-50%,-50%);opacity:0.4;}
+.hero-content{position:relative;z-index:2;}
+.hero-tag{font-size:0.62rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;opacity:0;animation:fadeUp 0.8s ease forwards 0.3s;}
+.hero-name{font-family:'DM Serif Display',serif;font-size:clamp(4rem,9vw,8rem);line-height:0.9;opacity:0;animation:fadeUp 0.9s ease forwards 0.5s;}
+.hero-name em{font-style:italic;color:var(--accent);}
+.hero-sub{margin-top:24px;font-size:0.8rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--mid);opacity:0;animation:fadeUp 0.8s ease forwards 0.8s;line-height:1.8;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+section{padding:100px 48px;}
+.lbl{font-size:0.6rem;letter-spacing:0.38em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+.ttl{font-family:'DM Serif Display',serif;font-size:clamp(2.2rem,4.5vw,3.6rem);line-height:1.1;margin-bottom:44px;}
+#about{background:var(--dark);color:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+#about .ttl{color:var(--cream);margin-bottom:0;}
+#about .lbl{color:var(--beige);}
+.about-text{font-size:1rem;line-height:1.9;color:#C9B9A8;}
+.about-text strong{color:var(--beige);font-weight:500;}
+.stats{display:flex;flex-direction:column;gap:32px;}
+.stat{border-top:1px solid #3A3028;padding-top:22px;}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:var(--beige);line-height:1;}
+.stat-l{font-size:0.65rem;letter-spacing:0.22em;text-transform:uppercase;color:#7A6A5A;margin-top:6px;}
+#education{background:var(--lbeige);}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.edu-card{background:var(--cream);padding:44px;position:relative;overflow:hidden;transition:background 0.4s;}
+.edu-card:hover{background:var(--dark);}
+.edu-card:hover .edu-deg,.edu-card:hover .edu-uni{color:var(--cream);}
+.edu-card:hover .edu-yr{color:var(--beige);}
+.edu-bg{font-family:'Cormorant Garamond',serif;font-size:5rem;font-weight:300;color:var(--lbeige);position:absolute;top:16px;right:24px;line-height:1;transition:color 0.4s;}
+.edu-card:hover .edu-bg{color:#2A2018;}
+.edu-yr{font-size:0.62rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;transition:color 0.4s;}
+.edu-deg{font-family:'DM Serif Display',serif;font-size:1.5rem;line-height:1.2;margin-bottom:10px;transition:color 0.4s;}
+.edu-uni{font-size:0.78rem;color:var(--mid);transition:color 0.4s;}
+#experience{background:var(--cream);}
+.exp-item{border-top:1px solid #D5C8BB;padding:44px 0;opacity:0;transform:translateY(18px);transition:opacity 0.7s,transform 0.7s;}
+.exp-item.visible{opacity:1;transform:translateY(0);}
+.exp-head{display:grid;grid-template-columns:180px 1fr 260px;gap:48px;align-items:start;}
+.exp-yr{font-family:'Cormorant Garamond',serif;color:var(--accent);padding-top:4px;}
+.exp-co{font-family:'DM Serif Display',serif;font-size:1.7rem;margin-bottom:6px;}
+.exp-role{font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--mid);margin-bottom:16px;}
+.exp-agency{font-size:0.75rem;color:var(--accent);font-style:italic;margin-bottom:10px;letter-spacing:0.03em;}
+.exp-desc{font-size:0.88rem;line-height:1.85;color:var(--mid);max-width:520px;}
+.exp-tags{display:flex;flex-wrap:wrap;gap:7px;padding-top:4px;}
+.exp-tag{padding:5px 14px;border:1px solid var(--beige);font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--mid);border-radius:50px;}
+.gal{margin-top:32px;padding-top:28px;border-top:1px solid #E0D4C6;}
+.gal-lbl{font-size:0.58rem;letter-spacing:0.32em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.gi{display:flex;flex-direction:column;gap:5px;}
+.gi img{width:100%;display:block;}
+.gi span{font-size:0.62rem;letter-spacing:0.08em;color:var(--mid);text-align:center;}
+.post-img{aspect-ratio:4/5;object-fit:cover;object-position:top;}
+.poster-img{aspect-ratio:2/3;object-fit:cover;object-position:top;}
+.story-img{aspect-ratio:9/16;object-fit:cover;object-position:top;}
+#brands{background:var(--dark);color:var(--cream);}
+#brands .ttl{color:var(--cream);}
+#brands .lbl{color:var(--beige);}
+.bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:16px;}
+.bc{background:#221D18;display:flex;flex-direction:column;overflow:hidden;transition:background 0.4s;}
+.bc:hover{background:var(--accent);}
+.bc-img{width:100%;aspect-ratio:9/16;overflow:hidden;}
+.bc-img img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 0.6s;display:block;}
+.bc:hover .bc-img img{transform:scale(1.05);}
+.bc-info{padding:20px 18px;flex:1;display:flex;flex-direction:column;}
+.bname{font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--cream);margin-bottom:3px;}
+.bcam{font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--beige);margin-bottom:14px;}
+.bc:hover .bcam{color:rgba(255,255,255,0.8);}
+.bstats{margin-top:auto;}
+.brow{display:flex;justify-content:space-between;border-top:1px solid #3A3028;padding-top:6px;margin-top:6px;}
+.bc:hover .brow{border-color:rgba(255,255,255,0.2);}
+.bval{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--beige);}
+.bc:hover .bval{color:var(--cream);}
+.bkey{font-size:0.56rem;letter-spacing:0.18em;text-transform:uppercase;color:#7A6A5A;}
+.bc:hover .bkey{color:rgba(255,255,255,0.7);}
+.insights{background:var(--lbeige);padding:100px 48px;}
+.ins-inner{display:grid;grid-template-columns:1fr 1.4fr;gap:72px;align-items:center;}
+.ins-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.ins-box{background:var(--cream);padding:28px;text-align:center;}
+.ins-n{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:300;line-height:1;}
+.ins-l{font-size:0.58rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);margin-top:6px;}
+.ins-desc h3{font-family:'DM Serif Display',serif;font-size:1.7rem;margin-bottom:16px;}
+.ins-desc p{font-size:0.88rem;line-height:1.85;color:var(--mid);}
+#project{background:var(--lbeige);}
+.proj-inner{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+.proj-vis{background:var(--dark);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;}
+.proj-word{font-family:'DM Serif Display',serif;font-size:2.2rem;color:var(--beige);text-transform:uppercase;line-height:1.3;text-align:center;}
+.proj-desc{font-size:0.92rem;line-height:1.9;color:var(--mid);margin-bottom:32px;}
+.proj-link{display:inline-flex;align-items:center;gap:10px;font-size:0.68rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--dark);text-decoration:none;border-bottom:1px solid var(--dark);padding-bottom:3px;transition:color 0.3s,border-color 0.3s;}
+.proj-link:hover{color:var(--accent);border-color:var(--accent);}
+#skills{background:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:80px;}
+.sk-ti{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--accent);font-style:italic;margin-bottom:24px;}
+.sk-it{padding:18px 0;border-bottom:1px solid #D5C8BB;display:flex;justify-content:space-between;align-items:center;font-size:0.83rem;}
+.dots{display:flex;gap:4px;}
+.dot{width:6px;height:6px;border-radius:50%;border:1px solid var(--beige);}
+.dot.f{background:var(--beige);}
+.lang-it{padding:18px 0;border-bottom:1px solid #D5C8BB;display:flex;justify-content:space-between;align-items:center;font-size:0.83rem;}
+.lang-lv{font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);}
+#interests{background:var(--beige);}
+.int-header{display:flex;align-items:center;gap:36px;margin-bottom:36px;}
+.int-header .ttl{margin-bottom:0;}
+.int-photo{width:130px;height:130px;flex-shrink:0;border-radius:4px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.12);}
+.int-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+.int-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:16px;}
+.int-card{background:rgba(255,255,255,0.4);padding:36px;transition:background 0.4s,transform 0.4s;}
+.int-card:hover{background:rgba(255,255,255,0.7);transform:translateY(-4px);}
+.int-icon{font-size:1.8rem;margin-bottom:14px;}
+.int-title{font-family:'DM Serif Display',serif;font-size:1.2rem;margin-bottom:10px;}
+.int-text{font-size:0.83rem;line-height:1.8;color:var(--mid);}
+.quote{font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,2.5vw,2rem);font-style:italic;font-weight:300;line-height:1.4;text-align:center;margin-top:64px;}
+.quote-a{text-align:center;margin-top:12px;font-size:0.65rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--mid);}
+#contact{background:var(--dark);color:var(--cream);text-align:center;padding:120px 48px;}
+#contact .lbl{color:var(--beige);}
+#contact .ttl{color:var(--cream);font-size:clamp(2.5rem,6vw,5rem);line-height:1;margin-bottom:52px;}
+.ct-grid{display:flex;justify-content:center;gap:52px;margin-bottom:64px;flex-wrap:wrap;}
+.ct-lbl{font-size:0.58rem;letter-spacing:0.28em;text-transform:uppercase;color:#7A6A5A;margin-bottom:8px;}
+.ct-val{font-size:0.96rem;color:var(--beige);text-decoration:none;transition:color 0.3s;}
+.ct-val:hover{color:var(--cream);}
+.ct-cta{display:inline-flex;align-items:center;gap:14px;background:var(--beige);color:var(--dark);padding:16px 44px;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;transition:background 0.3s;}
+.ct-cta:hover{background:var(--cream);}
+footer{background:#0F0D0B;padding:26px 48px;display:flex;justify-content:space-between;align-items:center;}
+.ft-n{font-family:'Cormorant Garamond',serif;font-size:0.85rem;color:#5A4A3A;letter-spacing:0.1em;}
+.ft-c{font-size:0.6rem;letter-spacing:0.14em;color:#3A3028;text-transform:uppercase;}
+@media(max-width:900px){
+  nav{padding:16px 20px;} .nav-links{display:none;}
+  section{padding:72px 20px;} #hero{padding:0 20px 56px;}
+  #about,#skills{grid-template-columns:1fr;gap:44px;}
+  .edu-grid,.bgrid,.int-grid{grid-template-columns:1fr 1fr;}
+  .exp-head{grid-template-columns:1fr;gap:16px;}
+  .proj-inner,.ins-inner{grid-template-columns:1fr;}
+  .ct-grid{flex-direction:column;gap:24px;}
+  footer{flex-direction:column;gap:8px;text-align:center;}
+}
+
+.hero-cv-btn{display:inline-flex;align-items:center;gap:8px;margin-top:32px;padding:12px 32px;border:1px solid var(--dark);font-size:0.65rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--dark);text-decoration:none;background:transparent;transition:background 0.3s,color 0.3s;opacity:0;animation:fadeUp 0.8s ease forwards 1.1s;}
+.hero-cv-btn:hover{background:var(--dark);color:var(--cream);}
+.lang-toggle{display:flex;align-items:center;gap:0;border:1px solid rgba(92,78,61,0.35);border-radius:50px;overflow:hidden;margin-left:24px;flex-shrink:0;}
+.lang-toggle button{background:transparent;border:none;padding:6px 14px;font-family:'Jost',sans-serif;font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--mid);cursor:pointer;transition:background 0.25s,color 0.25s;}
+.lang-toggle button.active{background:var(--dark);color:var(--cream);}
+.lang-toggle button:hover:not(.active){background:rgba(92,78,61,0.1);}
+.proj-vis--img{padding:0;overflow:hidden;}
+.proj-pain{background:var(--cream);border-left:2px solid var(--accent);padding:14px 18px;margin-top:24px;}
+.proj-pain-lbl{font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:6px;}
+.proj-pain p{font-size:0.83rem;line-height:1.8;color:var(--mid);}
+.bc-link{display:block;margin-top:14px;padding:8px 0;text-align:center;font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--beige);border:1px solid #3A3028;text-decoration:none;transition:all 0.3s;}
+.bc-link:hover{background:var(--beige);color:var(--dark);}
+.bc:hover .bc-link{border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.85);}
+.bc:hover .bc-link:hover{background:rgba(255,255,255,0.15);color:#fff;}
+.campaign-box{margin-top:32px;padding:32px 36px;background:var(--dark);border-left:3px solid var(--accent);}
+.campaign-label{font-size:0.58rem;letter-spacing:0.32em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
+.campaign-title{font-family:'DM Serif Display',serif;font-size:1.25rem;color:var(--cream);margin-bottom:28px;line-height:1.3;}
+.campaign-steps{display:flex;flex-direction:column;gap:18px;}
+.campaign-step{display:flex;gap:16px;align-items:flex-start;}
+.cs-icon{color:var(--accent);font-size:0.7rem;margin-top:3px;flex-shrink:0;}
+.cs-key{font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:#7A6A5A;margin-bottom:4px;}
+.cs-val{font-size:0.82rem;line-height:1.7;color:#C9B9A8;}
+.cs-result{color:var(--beige);font-weight:500;}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#hero" class="nav-logo">G · A</a>
+  <ul class="nav-links">
+  <li><a href="#about" data-it="Chi sono" data-en="About me">Chi sono</a></li>
+  <li><a href="#education" data-it="Formazione" data-en="Education">Formazione</a></li>
+  <li><a href="#experience" data-it="Esperienze" data-en="Experience">Esperienze</a></li>
+  <li><a href="#brands" data-it="Brand" data-en="Brands">Brand</a></li>
+  <li><a href="#skills" data-it="Skills" data-en="Skills">Skills</a></li>
+  <li><a href="#contact" data-it="Contatti" data-en="Contact">Contatti</a></li>
+</ul>
+<div class="lang-toggle">
+  <button id="btn-it" class="active" onclick="setLang('it')">IT</button>
+  <button id="btn-en" onclick="setLang('en')">EN</button>
+</div>
+</nav>
+
+<section id="hero">
+  <div class="hero-circle"></div>
+  <div class="hero-content">
+    <p class="hero-tag">Marketing &amp; Comunicazione · Venezia</p>
+    <h1 class="hero-name">Gosav<br><em>Andra</em></h1>
+    <p class="hero-sub">Digital Strategist · <br>Brand &amp; Social Media Specialist</p>
+    <a href="Andra_Gosav_Haitasu_CV.pdf" download class="hero-cv-btn">↓ Scarica CV</a>
+  </div>
+  <div class="hero-photo-wrap">
+      <img src="https://i.ibb.co/KjcrThf8/foto1.jpg" alt="Andra Gosav" />
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div>
+    <p class="lbl">01 — Chi sono</p>
+    <h2 class="ttl">Creo storie<br><em>che restano.</em></h2>
+    <p class="about-text">Sono una laureanda magistrale in <strong>Marketing e Comunicazione</strong> presso l'Università Ca' Foscari di Venezia, con una laurea triennale in <strong>Economia e Management</strong> conseguita a Parma.<br><br>Ho una forte passione per il mondo del <strong>branding</strong>, della <strong>comunicazione</strong> e del <strong>lusso</strong>. Ho sviluppato competenze in digital marketing, social media management e analisi delle performance.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-n">3+</div><div class="stat-l">Anni di esperienza</div></div>
+    <div class="stat"><div class="stat-n">Data driven</div><div class="stat-l">Ogni progetto ottimizzato su KPI reali</div></div>
+    <div class="stat"><div class="stat-n">End to end</div><div class="stat-l">Strategia, contenuto, analisi e reportistica</div></div>
+    <div class="stat"><div class="stat-n">3</div><div class="stat-l">Lingue parlate</div></div>
+  </div>
+</section>
+
+<section id="education">
+  <p class="lbl">02 — Formazione</p>
+  <h2 class="ttl">Percorso<br>Accademico</h2>
+  <div class="edu-grid">
+    <div class="edu-card"><div class="edu-bg">01</div><div class="edu-yr">2024 – 2026</div><div class="edu-deg">Magistrale in Marketing<br>e Comunicazione</div><div class="edu-uni">Università Ca' Foscari — Venezia</div></div>
+    <div class="edu-card"><div class="edu-bg">02</div><div class="edu-yr">2021 – 2024</div><div class="edu-deg">Laurea in Economia<br>e Management</div><div class="edu-uni">Università degli Studi di Parma</div></div>
+  </div>
+</section>
+
+<section id="experience">
+  <p class="lbl">03 — Esperienze</p>
+  <h2 class="ttl">Dove ho<br>lavorato</h2>
+
+  <div class="exp-item">
+    <div class="exp-head">
+      <div class="exp-yr">2025 – 2026</div>
+      <div>
+        <div class="exp-co">2night</div>
+        <div class="exp-role">Digital Marketing Intern</div>
+        <p class="exp-agency">Agenzia di marketing esperienziale specializzata nell'ideazione e realizzazione di eventi su tutto il territorio italiano.</p>
+        <p class="exp-desc">Ho affiancato il team Digital nella gestione operativa e strategica delle attività online, con un focus sui canali social e le piattaforme di comunicazione digitale. Ho contribuito attivamente in quattro aree chiave:</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;">
+          <div style="background:var(--lbeige);border-radius:8px;padding:18px 20px;">
+            <div style="font-size:0.78rem;font-weight:500;color:var(--dark);margin-bottom:6px;">Social Media &amp; Content</div>
+            <div style="font-size:0.8rem;line-height:1.7;color:var(--mid);">Creazione e pubblicazione di contenuti sui canali social, curando identità visiva e tono di voce.</div>
+          </div>
+          <div style="background:var(--lbeige);border-radius:8px;padding:18px 20px;">
+            <div style="font-size:0.78rem;font-weight:500;color:var(--dark);margin-bottom:6px;">Performance &amp; Analytics</div>
+            <div style="font-size:0.8rem;line-height:1.7;color:var(--mid);">Monitoraggio campagne e redazione di report periodici per ottimizzare la strategia.</div>
+          </div>
+          <div style="background:var(--lbeige);border-radius:8px;padding:18px 20px;">
+            <div style="font-size:0.78rem;font-weight:500;color:var(--dark);margin-bottom:6px;">Digital Advertising</div>
+            <div style="font-size:0.8rem;line-height:1.7;color:var(--mid);">Supporto nelle campagne ads e utilizzo di strumenti professionali per pianificazione e misurazione.</div>
+          </div>
+          <div style="background:var(--lbeige);border-radius:8px;padding:18px 20px;">
+            <div style="font-size:0.78rem;font-weight:500;color:var(--dark);margin-bottom:6px;">Strategia Integrata</div>
+            <div style="font-size:0.8rem;line-height:1.7;color:var(--mid);">Traduzione degli obiettivi aziendali in azioni concrete con approccio data-driven.</div>
+          </div>
+        </div>
+      </div>
+      <div class="exp-tags"><span class="exp-tag">Social Media</span><span class="exp-tag">Digital Ads</span><span class="exp-tag">Analytics</span><span class="exp-tag">Strategia</span></div>
+    </div>
+  </div>
+
+<section id="brands">
+  <p class="lbl">03A — Brand</p>
+  <h2 class="ttl">Con chi<br>ho collaborato</h2>
+  <p style="font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:#7A6A5A;margin-bottom:32px;">Settori: Food &amp; Beverage · Wellness · Tabacco · Personal Care</p>
+  <div class="bgrid">
+    <div class="bc"><div class="bc-img"><img src="https://i.ibb.co/mFH9NDz1/post7.png"></div><div class="bc-info"><div class="bname">Gocciole</div><div class="bcam">San Valentino Activation</div><div class="bstats"><div class="brow"><span class="bkey">Views</span><span class="bval">2.7K</span></div><div class="brow"><span class="bkey">Reach</span><span class="bval">900</span></div><div class="brow"><span class="bkey">Interazioni</span><span class="bval">120</span></div><a href="https://www.instagram.com/p/DU_JCdaipTt/?img_index=1" target="_blank" class="bc-link">↗ Vedi post</a></div></div></div>
+<div class="bc"><div class="bc-img"><img src="https://i.ibb.co/tMCFbMKL/post10.png"></div><div class="bc-info"><div class="bname">Aperol</div><div class="bcam">Summer Activation</div><div class="bstats"><div class="brow"><span class="bkey">Views</span><span class="bval">4.7K</span></div><div class="brow"><span class="bkey">Reach</span><span class="bval">1.2K</span></div><div class="brow"><span class="bkey">Interazioni</span><span class="bval">40</span></div><a href="https://www.instagram.com/p/DQwK1J-DfQ4/?img_index=1" target="_blank" class="bc-link">↗ Vedi post</a></div></div></div>
+    <div class="bc"><div class="bc-img"><img src="https://i.ibb.co/qLntvScj/post8.png"></div><div class="bc-info"><div class="bname">Naturasì</div><div class="bcam">40th Anniversary</div><div class="bstats"><div class="brow"><span class="bkey">Views</span><span class="bval">21.9K</span></div><div class="brow"><span class="bkey">Reach</span><span class="bval">13.2K</span></div><div class="brow"><span class="bkey">Interazioni</span><span class="bval">648</span></div><a href="https://www.instagram.com/p/DPJu7XMDeie/?img_index=1" target="_blank" class="bc-link">↗ Vedi post</a></div></div></div>
+    <div class="bc"><div class="bc-img"><img src="https://i.ibb.co/rKvCfwZ1/post9.png"></div><div class="bc-info"><div class="bname">Wanderlust</div><div class="bcam">Join the Community</div><div class="bstats"><div class="brow"><span class="bkey">Views</span><span class="bval">7.9K</span></div><div class="brow"><span class="bkey">Reach</span><span class="bval">2.4K</span></div><div class="brow"><span class="bkey">Interazioni</span><span class="bval">99</span></div><a href="https://www.instagram.com/p/DTkw5UJiMH0/?img_index=1" target="_blank" class="bc-link">↗ Vedi post</a></div></div></div>
+  </div>
+</section>
+
+  <div class="exp-item">
+    <div class="exp-head">
+      <div class="exp-yr">2023 – 2025</div>
+      <div><div class="exp-co">MARKETERs Club</div>
+<div class="exp-role">Digital Specialist &amp; Art Director</div>
+<p class="exp-agency">Prima associazione studentesca italiana dedicata a marketing, management e comunicazione.</p>
+<p class="exp-desc">Coordinamento di un team creativo, ideazione di concept e campagne digitali dalla strategia alla realizzazione. Utilizzo di Canva, PowerPoint e Google Analytics per visual e reportistica.</p></div>
+      <div class="exp-tags"><span class="exp-tag">Art Direction</span><span class="exp-tag">Canva</span><span class="exp-tag">Team Lead</span><span class="exp-tag">Content</span></div>
+    </div>
+    <div class="gal">
+      <div class="gal-lbl">Alcuni post realizzati</div>
+      <div class="grid3">
+        <div class="gi"><img class="post-img" src="https://i.ibb.co/1Yz8nyfW/post1.jpg"><span>Join the Club</span></div>
+        <div class="gi"><img class="post-img" src="https://i.ibb.co/0y7ZnGFx/post3.jpg"><span>Presentazione speaker</span></div>
+        <div class="gi"><img class="post-img" src="https://i.ibb.co/3mLkNtcK/post2.jpg"><span>Company Fair</span></div>
+      </div>
+      <div class="gal-lbl" style="margin-top:22px;">Locandine eventi realizzate</div>
+      <div class="grid3">
+        <div class="gi"><img class="poster-img" src="https://i.ibb.co/SHKj2hL/post4.jpg"><span>(R)-EVOLUTION</span></div>
+        <div class="gi"><img class="poster-img" src="https://i.ibb.co/xKPbztwc/post5.jpg"><span>DIRECTOR'S CUT</span></div>
+        <div class="gi"><img class="poster-img" src="https://i.ibb.co/d4K6cBzG/post6.jpg"><span>SUITE DREAMS</span></div>
+      </div>
+      <div class="gal-lbl" style="margin-top:22px;">Alcune stories realizzate</div>
+      <div class="grid3">
+        <div class="gi"><img class="story-img" src="https://i.ibb.co/d0kZLDyc/story1.jpg"><span>Red Bull Partner</span></div>
+        <div class="gi"><img class="story-img" src="https://i.ibb.co/99YLbDhg/story2.jpg"><span>Brochure e locandine</span></div>
+        <div class="gi"><img class="story-img" src="https://i.ibb.co/JhPF501/story3.jpg"><span>Scaletta evento</span></div>
+      </div>
+    </div>
+  </div>
+
+<div class="campaign-box">
+  <div class="campaign-label">Case Study · Campagna Eventi</div>
+  <div class="campaign-title">Come abbiamo aumentato la partecipazione agli eventi del club</div>
+  <div class="campaign-steps">
+    <div class="campaign-step">
+      <span class="cs-icon">◎</span>
+      <div>
+        <div class="cs-key">Obiettivo</div>
+        <div class="cs-val">Incrementare la partecipazione agli eventi del club attraverso una comunicazione digitale più incisiva e coinvolgente</div>
+      </div>
+    </div>
+    <div class="campaign-step">
+      <span class="cs-icon">◎</span>
+      <div>
+        <div class="cs-key">Strategia</div>
+        <div class="cs-val">Storytelling su Instagram — costruzione di una narrativa visiva seriale tramite stories e reels per creare attesa e senso di community</div>
+      </div>
+    </div>
+    <div class="campaign-step">
+      <span class="cs-icon">◎</span>
+      <div>
+        <div class="cs-key">Esecuzione</div>
+        <div class="cs-val">Piano editoriale strutturato con calendario dei contenuti, concept visivi coerenti per ogni evento e creazione - supervisione della produzione grafica</div>
+      </div>
+    </div>
+    <div class="campaign-step">
+      <span class="cs-icon">◎</span>
+      <div>
+        <div class="cs-key">Risultato</div>
+        <div class="cs-val cs-result">+32% di engagement medio. Picchi di reach organica fino al 96,4% su pubblico non follower</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="insights">
+  <div class="ins-inner">
+    <div class="ins-desc">
+      <p class="lbl">03b — Miglior Performance</p>
+      <h3>Post Presentazione Ospite<br>Evento Novembre 2024</h3>
+      <p>Tre leve strategiche dietro il risultato:</p>
+<ul style="margin-top:12px;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:8px;">
+  <li style="font-size:0.85rem;line-height:1.7;color:#C9B9A8;padding-left:16px;border-left:2px solid var(--accent);"><strong style="color:var(--beige);">Ospiti rilevanti</strong> — figure riconosciute nell'ambiente universitario e nel mondo del marketing, capaci di portare il proprio pubblico sul contenuto</li>
+  <li style="font-size:0.85rem;line-height:1.7;color:#C9B9A8;padding-left:16px;border-left:2px solid var(--accent);"><strong style="color:var(--beige);">Timing calibrato</strong> — pubblicazione nel momento di massima attività del pubblico target, massimizzando la visibilità nelle prime ore</li>
+  <li style="font-size:0.85rem;line-height:1.7;color:#C9B9A8;padding-left:16px;border-left:2px solid var(--accent);"><strong style="color:var(--beige);">Hook visivo</strong> — apertura progettata per fermare lo scroll e generare interazione immediata nei primi secondi</li>
+</ul>
+    </div>
+    <div class="ins-grid">
+      <div class="ins-box"><div class="ins-n">108K</div><div class="ins-l">Visualizzazioni</div></div>
+      <div class="ins-box"><div class="ins-n">51K</div><div class="ins-l">Account raggiunti</div></div>
+      <div class="ins-box"><div class="ins-n">5.9K</div><div class="ins-l">Mi piace</div></div>
+      <div class="ins-box"><div class="ins-n">6.1K</div><div class="ins-l">Interazioni</div></div>
+    </div>
+  </div>
+</div>
+
+  <div class="exp-item">
+    <div class="exp-head">
+      <div class="exp-yr">2022</div>
+      <div><div class="exp-co">Cerneala pe Hartie</div>
+<div class="exp-role">Social Media Manager · Romania</div>
+<p class="exp-agency">Progetto freelance di prodotti artigianali personalizzati — segnalibri e accessori fatti a mano, venduti online con una forte identità visiva.</p>
+<p class="exp-desc">Gestione dell'intero funnel creativo su Instagram e Facebook: dalla strategia visiva al copywriting, con approccio data-driven. Piani editoriali mirati e analisi costante delle performance.</p></div>
+      <div class="exp-tags"><span class="exp-tag">Instagram</span><span class="exp-tag">Facebook</span><span class="exp-tag">Copywriting</span><span class="exp-tag">KPI</span></div>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="project">
+  <p class="lbl">04 — Progetto universitario preferito</p>
+  <div class="proj-inner">
+    <div class="proj-vis proj-vis--img">
+      <img src="https://i.ibb.co/v6yW9s82/post11.png" alt="Erasmus Unive — interfaccia del sito" style="width:100%;height:100%;object-fit:cover;display:block;" />
+    </div>
+    <div>
+      <h2 class="ttl" style="margin-bottom:20px;">Erasmus<br>Unive</h2>
+      <p class="proj-desc">All'interno del corso di Imprenditorialità Digitale, ho ideato e realizzato un sito web da zero per supportare gli studenti Erasmus di Ca' Foscari — costruito su <strong>Odoo</strong>, con focus su architettura dell'informazione, copywriting e design user-friendly.</p>
+
+      <div class="proj-pain">
+        <span class="proj-pain-lbl">💡 Problema risolto</span>
+        <p>Molti studenti rinunciano all'Erasmus per la complessità burocratica. Il sito centralizza tutte le informazioni chiave, riducendo significativamente i passaggi di ricerca e semplificando il processo decisionale.</p>
+      </div>
+
+      <div class="proj-pain" style="margin-top:14px;">
+        <span class="proj-pain-lbl">📈 Visione scalabile</span>
+        <p>Il framework è stato progettato per essere replicabile e adattabile ad altri atenei, rendendo il modello scalabile oltre Ca' Foscari.</p>
+      </div>
+
+      <a href="https://www.canva.com/design/DAGmHN1bL6A/2niAax0q6w--4Ba1YPOb1Q/view#2" class="proj-link" style="margin-top:28px;">Dai un'occhiata al progetto →</a>
+    </div>
+  </div>
+
+  <!-- Divisore -->
+  <div style="border-top:1px solid #D5C8BB;margin:80px 0;"></div>
+
+  <!-- Progetto 2: Aura Wine House -->
+  <div class="proj-inner">
+    <div>
+      <h2 class="ttl" style="margin-bottom:20px;">Aura<br><em>Wine House</em></h2>
+      <p class="proj-desc">Per il corso di <strong>Marketing Internazionale</strong>, ho sviluppato un piano di marketing completo per il lancio del brand vinicolo veneto <strong>Auri</strong> nel mercato greco — dall'analisi competitiva alla strategia di posizionamento premium, fino al budget triennale.</p>
+
+      <div class="proj-pain">
+        <span class="proj-pain-lbl">🎯 Obiettivo</span>
+        <p>Raggiungere 450.000€ di fatturato nel primo anno attraverso distribuzione selettiva in ristoranti premium, wine bar e isole turistiche come Mykonos e Santorini.</p>
+      </div>
+
+      <div class="proj-pain" style="margin-top:14px;">
+        <span class="proj-pain-lbl">🔍 Approccio strategico</span>
+        <p>Orientamento policentrico, ingresso tramite importatore esclusivo, tre linee di prodotto (Mediterranea · Sparkle · Signature) con pricing differenziato e comunicazione via micro-influencer locali.</p>
+      </div>
+
+      <div class="proj-pain" style="margin-top:14px;">
+        <span class="proj-pain-lbl">📊 Risultati del piano</span>
+        <p>Break-even al primo anno con 14.500 bottiglie. Margine netto che cresce dal 41,7% al 51,5% nel triennio grazie a economie di scala e ottimizzazione distributiva.</p>
+      </div>
+
+      <a href="GOSAVHAITASU_ANDRA_908819_MI_25-26.pdf" target="_blank" class="proj-link" style="margin-top:28px;">Scarica il piano completo →</a>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="background:var(--dark);padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:2px;">
+        <div style="background:#221D18;padding:24px;text-align:center;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--beige);line-height:1;">450K€</div>
+          <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:#7A6A5A;margin-top:6px;">Target anno 1</div>
+        </div>
+        <div style="background:#221D18;padding:24px;text-align:center;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--beige);line-height:1;">40+</div>
+          <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:#7A6A5A;margin-top:6px;">Punti vendita</div>
+        </div>
+        <div style="background:#221D18;padding:24px;text-align:center;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--beige);line-height:1;">3</div>
+          <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:#7A6A5A;margin-top:6px;">Linee di prodotto</div>
+        </div>
+        <div style="background:#221D18;padding:24px;text-align:center;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--beige);line-height:1;">78%</div>
+          <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:#7A6A5A;margin-top:6px;">Import IT+FR in Grecia</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:7px;">
+        <span class="exp-tag">Marketing Internazionale</span>
+        <span class="exp-tag">SWOT Analysis</span>
+        <span class="exp-tag">Porter's 5 Forces</span>
+        <span class="exp-tag">Hofstede</span>
+        <span class="exp-tag">Pricing Strategy</span>
+        <span class="exp-tag">Ho.Re.Ca</span>
+        <span class="exp-tag">Veneto → Grecia</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="skills">
+  <div>
+    <p class="lbl">05 — Competenze</p>
+    <h2 class="ttl">Skills<br>Tecniche</h2>
+    <p class="sk-ti">Strumenti &amp; Software</p>
+    <div class="sk-it">Canva · Photoshop · Illustrator · Notion<div class="dots"><div class="dot f"></div><div class="dot f"></div><div class="dot f"></div><div class="dot f"></div><div class="dot"></div></div></div>
+    <div class="sk-it">Google Analytics · Meta Ads<div class="dots"><div class="dot f"></div><div class="dot f"></div><div class="dot f"></div><div class="dot f"></div><div class="dot"></div></div></div>
+    <div class="sk-it">PowerPoint · Excel · Word<div class="dots"><div class="dot f"></div><div class="dot f"></div><div class="dot f"></div><div class="dot f"></div><div class="dot"></div></div></div>
+    <div class="sk-it">Linguaggio HTML · Framer · Odoo<div class="dots"><div class="dot f"></div><div class="dot f"></div><div class="dot f"></div><div class="dot"></div><div class="dot"></div></div></div>
+  </div>
+  <div>
+    <p class="lbl">&nbsp;</p>
+    <h2 class="ttl">Lingue &amp;<br>Social</h2>
+    <div class="lang-it">Italiano<span class="lang-lv">Madrelingua</span></div>
+    <div class="lang-it">Rumeno<span class="lang-lv">Madrelingua</span></div>
+    <div class="lang-it">Inglese<span class="lang-lv">B2 Certificato</span></div>
+    <div class="lang-it">Instagram<span class="lang-lv" style="color:var(--mid)"><a href="https://www.instagram.com/andragosav" target="_blank" class="social-link">@andragosav_</a></span></div>
+    <div class="lang-it">LinkedIn<span class="lang-lv" style="color:var(--mid)"><a href="https://www.linkedin.com/in/andra-gosav-haitasu-1242a9329/" target="_blank" class="social-link">Gosav Andra ↗</a></span></div>
+  </div>
+</section>
+
+<section id="interests">
+ <p class="lbl">06 — Personalità</p>
+ <div class="int-header">
+   <h2 class="ttl">Interessi &amp;<br>Passioni</h2>
+   <div class="int-photo">
+     <img src="https://i.ibb.co/tPLbd4Yy/foto2.png" alt="Andra" />
+   </div>
+ </div>
+  <div class="int-grid">
+    <div class="int-card"><div class="int-icon">✈️</div><div class="int-title">Viaggi &amp; Fotografia</div><p class="int-text">Trovo ispirazione nell'esplorare culture diverse e raccontarle visivamente.</p></div>
+    <div class="int-card"><div class="int-icon">👗</div><div class="int-title">Moda Sostenibile</div><p class="int-text">Gestisco un piccolo progetto su Vinted che unisce estetica e riuso responsabile.</p></div>
+    <div class="int-card"><div class="int-icon">✨</div><div class="int-title">Branding &amp; Lusso</div><p class="int-text">Appassionata di brand identity e del mondo luxury.</p></div>
+  </div>
+  <p class="quote">"La creatività è l'intelligenza che si diverte"</p>
+  <p class="quote-a">— Albert Einstein</p>
+</section>
+
+<section id="contact">
+  <p class="lbl">07 — Contatti</p>
+  <h2 class="ttl">Lavoriamo<br><em>insieme?</em></h2>
+  <div class="ct-grid">
+    <div><div class="ct-lbl">Telefono</div><a href="tel:+393889965076" class="ct-val">+39 388 996 5076</a></div>
+    <div><div class="ct-lbl">Email</div><a href="mailto:andragosav@gmail.com" class="ct-val">andragosav@gmail.com</a></div>
+    <div><div class="ct-lbl">Sede</div><span class="ct-val">Belvedere, VI</span></div>
+  </div>
+  <a href="mailto:andragosav@gmail.com" class="ct-cta">Scrivimi una mail →</a>
+</section>
+
+<footer>
+  <span class="ft-n">Gosav Andra · Portfolio 2026</span>
+  <span class="ft-c">Marketing &amp; Comunicazione</span>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add('visible'); }), {threshold:0.1});
+document.querySelectorAll('.exp-item').forEach(el => obs.observe(el));
+</script>
+<script>
+function setLang(lang) {
+  document.getElementById('btn-it').classList.toggle('active', lang === 'it');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+  // Nav links
+  document.querySelectorAll('.nav-links a').forEach(el => {
+    if (el.dataset[lang]) el.innerHTML = el.dataset[lang];
+  });
+
+  // Hero
+  const heroTag = document.querySelector('.hero-tag');
+  if (heroTag) heroTag.innerHTML = lang === 'it' ? 'Marketing &amp; Comunicazione · Venezia' : 'Marketing &amp; Communication · Venice';
+  const heroBtn = document.querySelector('.hero-cv-btn');
+  if (heroBtn) heroBtn.innerHTML = lang === 'it' ? '↓ Scarica CV' : '↓ Download CV';
+
+  // About
+  document.querySelector('#about .lbl').innerHTML = lang === 'it' ? '01 — Chi sono' : '01 — About me';
+  document.querySelector('#about .ttl').innerHTML = lang === 'it' ? 'Creo storie<br><em>che restano.</em>' : 'I create stories<br><em>that last.</em>';
+  document.querySelector('#about .about-text').innerHTML = lang === 'it'
+    ? 'Sono una laureanda magistrale in <strong>Marketing e Comunicazione</strong> presso l\'Università Ca\' Foscari di Venezia, con una laurea triennale in <strong>Economia e Management</strong> conseguita a Parma.<br><br>Ho una forte passione per il mondo del <strong>branding</strong>, della <strong>comunicazione</strong> e del <strong>lusso</strong>. Ho sviluppato competenze in digital marketing, social media management e analisi delle performance.'
+    : 'I am a Master\'s student in <strong>Marketing and Communication</strong> at Ca\' Foscari University of Venice, with a Bachelor\'s degree in <strong>Economics and Management</strong> from Parma.<br><br>I have a strong passion for <strong>branding</strong>, <strong>communication</strong> and the <strong>luxury</strong> world. I have developed skills in digital marketing, social media management and performance analytics.';
+
+  // Stats
+  const statLabels = document.querySelectorAll('#about .stat-l');
+  const statData = {
+  it: ['Anni di esperienza', 'Ogni progetto ottimizzato su KPI reali', 'Strategia, contenuto, analisi e reportistica', 'Lingue parlate'],
+  en: ['Years of experience', 'Every project optimised on real KPIs', 'Strategy, content, analytics and reporting', 'Languages spoken']
+};
+  statLabels.forEach((el, i) => { if (statData[lang][i]) el.innerHTML = statData[lang][i]; });
+
+  // Education
+  document.querySelector('#education .lbl').innerHTML = lang === 'it' ? '02 — Formazione' : '02 — Education';
+  document.querySelector('#education .ttl').innerHTML = lang === 'it' ? 'Il mio<br>percorso.' : 'My<br>journey.';
+  const eduCards = document.querySelectorAll('.edu-deg');
+  if (eduCards[0]) eduCards[0].innerHTML = lang === 'it' ? 'Laurea Magistrale in<br>Marketing e Comunicazione' : "Master's in<br>Marketing &amp; Communication";
+  if (eduCards[1]) eduCards[1].innerHTML = lang === 'it' ? 'Laurea in Economia<br>e Management' : "Bachelor's in Economics<br>and Management";
+
+  // Experience
+  document.querySelector('#experience .lbl').innerHTML = lang === 'it' ? '03 — Esperienze' : '03 — Experience';
+  document.querySelector('#experience .ttl').innerHTML = lang === 'it' ? 'Dove ho<br>lavorato' : "Where I've<br>worked";
+
+  // 2night
+  const expItems = document.querySelectorAll('.exp-item');
+  if (expItems[0]) {
+    expItems[0].querySelector('.exp-agency').innerHTML = lang === 'it'
+      ? "Agenzia di marketing esperienziale specializzata nell'ideazione e realizzazione di eventi su tutto il territorio italiano."
+      : 'Experiential marketing agency specializing in event planning and execution across Italy.';
+    expItems[0].querySelector('.exp-desc').innerHTML = lang === 'it'
+      ? "Ho affiancato il team Digital nella gestione operativa e strategica delle attività online, con un focus sui canali social e le piattaforme di comunicazione digitale. Ho contribuito attivamente in quattro aree chiave:"
+      : "I supported the Digital team in the operational and strategic management of online activities, focusing on social channels and digital communication platforms. I actively contributed across four key areas:";
+
+    const nightCards = expItems[0].querySelectorAll('[style*="border-radius:8px"]');
+    const nightCardData = {
+      it: [
+        ['Social Media &amp; Content', "Creazione e pubblicazione di contenuti sui canali social, curando identità visiva e tono di voce."],
+        ['Performance &amp; Analytics', 'Monitoraggio campagne e redazione di report periodici per ottimizzare la strategia.'],
+        ['Digital Advertising', 'Supporto nelle campagne ads e utilizzo di strumenti professionali per pianificazione e misurazione.'],
+        ['Strategia Integrata', 'Traduzione degli obiettivi aziendali in azioni concrete con approccio data-driven.']
+      ],
+      en: [
+        ['Social Media &amp; Content', "Content creation and publishing across social channels, maintaining visual identity and tone of voice."],
+        ['Performance &amp; Analytics', 'Campaign monitoring and periodic reporting to evaluate results and optimise strategy.'],
+        ['Digital Advertising', 'Support on ads campaigns and use of professional tools for planning and measurement.'],
+        ['Integrated Strategy', 'Translating business objectives into concrete actions with a data-driven approach.']
+      ]
+    };
+    nightCards.forEach((card, i) => {
+      if (nightCardData[lang][i]) {
+        card.querySelector('div:first-child').innerHTML = nightCardData[lang][i][0];
+        card.querySelector('div:last-child').innerHTML = nightCardData[lang][i][1];
+      }
+    });
+    const tags0 = expItems[0].querySelectorAll('.exp-tag');
+    if (tags0[3]) tags0[3].innerHTML = lang === 'it' ? 'Strategia' : 'Strategy';
+  }
+
+  // Brands
+  document.querySelector('#brands .lbl').innerHTML = lang === 'it' ? '03A — Brand' : '03A — Brands';
+  document.querySelector('#brands .ttl').innerHTML = lang === 'it' ? 'Con chi<br>ho collaborato' : "Brands I've<br>worked with";
+  const brandsP = document.querySelector('#brands p[style]');
+  if (brandsP) brandsP.innerHTML = lang === 'it'
+    ? 'Settori: Food &amp; Beverage · Wellness · Tabacco · Personal Care'
+    : 'Sectors: Food &amp; Beverage · Wellness · Tobacco · Personal Care';
+  document.querySelectorAll('.bkey').forEach(el => {
+    if (['Interazioni', 'Interactions'].includes(el.innerHTML)) el.innerHTML = lang === 'it' ? 'Interazioni' : 'Interactions';
+  });
+  document.querySelectorAll('.bc-link').forEach(el => {
+    if (!el.querySelector('a')) el.innerHTML = lang === 'it' ? '↗ Vedi post' : '↗ View post';
+  });
+
+  // MARKETERs
+  if (expItems[1]) {
+    expItems[1].querySelector('.exp-agency').innerHTML = lang === 'it'
+      ? "Prima associazione studentesca italiana dedicata a marketing, management e comunicazione."
+      : "Italy's first student association dedicated to marketing, management and communication.";
+    expItems[1].querySelector('.exp-desc').innerHTML = lang === 'it'
+      ? 'Coordinamento di un team creativo, ideazione di concept e campagne digitali dalla strategia alla realizzazione. Utilizzo di Canva, PowerPoint e Google Analytics per visual e reportistica.'
+      : 'Coordinating a creative team, developing concepts and digital campaigns from strategy to execution. Using Canva, PowerPoint and Google Analytics for visuals and reporting.';
+  }
+
+  // Gallery labels
+  const galLabels = document.querySelectorAll('.gal-lbl');
+  const galData = {
+    it: ['Alcuni post realizzati', 'Locandine eventi realizzate', 'Alcune stories realizzate'],
+    en: ['Some posts created', 'Event posters created', 'Some stories created']
+  };
+  galLabels.forEach((el, i) => { if (galData[lang][i]) el.innerHTML = galData[lang][i]; });
+
+  // Story captions
+  document.querySelectorAll('.gi span').forEach(el => {
+    if (['Brochure e locandine', 'Brochures and posters'].includes(el.innerHTML)) el.innerHTML = lang === 'it' ? 'Brochure e locandine' : 'Brochures and posters';
+    if (['Scaletta evento', 'Event schedule'].includes(el.innerHTML)) el.innerHTML = lang === 'it' ? 'Scaletta evento' : 'Event schedule';
+  });
+
+  // Campaign box
+  document.querySelector('.campaign-label').innerHTML = lang === 'it' ? 'Case Study · Campagna Eventi' : 'Case Study · Events Campaign';
+  document.querySelector('.campaign-title').innerHTML = lang === 'it'
+    ? 'Come abbiamo aumentato la partecipazione agli eventi del club'
+    : 'How we increased club event attendance';
+  const csKeys = document.querySelectorAll('.cs-key');
+  const csVals = document.querySelectorAll('.cs-val');
+  const csKeyData = { it: ['Obiettivo', 'Strategia', 'Esecuzione', 'Risultato'], en: ['Objective', 'Strategy', 'Execution', 'Result'] };
+  const csValData = {
+    it: [
+      'Incrementare la partecipazione agli eventi del club attraverso una comunicazione digitale più incisiva e coinvolgente',
+      'Storytelling su Instagram — costruzione di una narrativa visiva seriale tramite stories e reels per creare attesa e senso di community',
+      'Piano editoriale strutturato con calendario dei contenuti, concept visivi coerenti per ogni evento e creazione - supervisione della produzione grafica',
+      '+32% di engagement medio. Picchi di reach organica fino al 96,4% su pubblico non follower'
+    ],
+    en: [
+      'Increase club event attendance through more impactful and engaging digital communication',
+      'Instagram storytelling — building a serial visual narrative through stories and reels to create anticipation and community feeling',
+      'Structured editorial plan with content calendar, consistent visual concepts for each event and creation/supervision of graphic production',
+      '+32% average engagement. Organic reach peaks up to 96.4% on non-follower audience'
+    ]
+  };
+  csKeys.forEach((el, i) => { if (csKeyData[lang][i]) el.innerHTML = csKeyData[lang][i]; });
+  csVals.forEach((el, i) => { if (csValData[lang][i]) el.innerHTML = csValData[lang][i]; });
+
+  // Insights
+  document.querySelector('.ins-desc .lbl').innerHTML = lang === 'it' ? '03b — Miglior Performance' : '03b — Best Performance';
+  document.querySelector('.ins-desc h3').innerHTML = lang === 'it' ? 'Post Presentazione Ospite<br>Evento Novembre 2024' : 'Guest Speaker Post<br>November 2024 Event';
+  const insDescP = document.querySelector('.ins-desc > p');
+  if (insDescP) insDescP.innerHTML = lang === 'it' ? 'Tre leve strategiche dietro il risultato:' : 'Three strategic levers behind the result:';
+  const insBoxLabels = document.querySelectorAll('.ins-l');
+  const insLData = { it: ['Visualizzazioni', 'Account raggiunti', 'Mi piace', 'Interazioni'], en: ['Views', 'Accounts reached', 'Likes', 'Interactions'] };
+  insBoxLabels.forEach((el, i) => { if (insLData[lang][i]) el.innerHTML = insLData[lang][i]; });
+  const listItems = document.querySelectorAll('.ins-desc li');
+  const liData = {
+    it: [
+      '<strong style="color:var(--beige);">Ospiti rilevanti</strong> — figure riconosciute nell\'ambiente universitario e nel mondo del marketing, capaci di portare il proprio pubblico sul contenuto',
+      '<strong style="color:var(--beige);">Timing calibrato</strong> — pubblicazione nel momento di massima attività del pubblico target, massimizzando la visibilità nelle prime ore',
+      '<strong style="color:var(--beige);">Hook visivo</strong> — apertura progettata per fermare lo scroll e generare interazione immediata nei primi secondi'
+    ],
+    en: [
+      '<strong style="color:var(--beige);">Relevant guests</strong> — recognized figures in the university and marketing world, able to bring their own audience to the content',
+      '<strong style="color:var(--beige);">Calibrated timing</strong> — publishing at peak target audience activity, maximizing visibility in the first hours',
+      '<strong style="color:var(--beige);">Visual hook</strong> — opening designed to stop the scroll and generate immediate interaction in the first seconds'
+    ]
+  };
+  listItems.forEach((el, i) => { if (liData[lang][i]) el.innerHTML = liData[lang][i]; });
+
+  // Cerneala pe Hartie
+  if (expItems[2]) {
+    expItems[2].querySelector('.exp-agency').innerHTML = lang === 'it'
+      ? 'Progetto freelance di prodotti artigianali personalizzati — segnalibri e accessori fatti a mano, venduti online con una forte identità visiva.'
+      : 'Freelance project of personalized handcrafted products — handmade bookmarks and accessories sold online with a strong visual identity.';
+    expItems[2].querySelector('.exp-desc').innerHTML = lang === 'it'
+      ? "Gestione dell'intero funnel creativo su Instagram e Facebook: dalla strategia visiva al copywriting, con approccio data-driven. Piani editoriali mirati e analisi costante delle performance."
+      : 'Managing the entire creative funnel on Instagram and Facebook: from visual strategy to copywriting, with a data-driven approach. Targeted editorial plans and constant performance analysis.';
+  }
+
+  // Project
+  document.querySelector('#project .lbl').innerHTML = lang === 'it' ? '04 — Progetti universitari preferiti' : '04 — Favourite university projects';
+
+  // Tutti i proj-desc (indice 0 = Erasmus)
+  const projDescs = document.querySelectorAll('#project .proj-desc');
+  if (projDescs[0]) projDescs[0].innerHTML = lang === 'it'
+    ? "All'interno del corso di Imprenditorialità Digitale, ho ideato e realizzato un sito web da zero per supportare gli studenti Erasmus di Ca' Foscari — costruito su <strong>Odoo</strong>, con focus su architettura dell'informazione, copywriting e design user-friendly."
+    : "As part of the Digital Entrepreneurship course, I designed and built a website from scratch to support Erasmus students at Ca' Foscari — built on <strong>Odoo</strong>, with a focus on information architecture, copywriting and user-friendly design.";
+  if (projDescs[1]) projDescs[1].innerHTML = lang === 'it'
+    ? "Per il corso di <strong>Marketing Internazionale</strong>, ho sviluppato un piano di marketing completo per il lancio del brand vinicolo veneto <strong>Auri</strong> nel mercato greco — dall'analisi competitiva alla strategia di posizionamento premium, fino al budget triennale."
+    : "For the <strong>International Marketing</strong> course, I developed a full marketing plan for launching the Venetian wine brand <strong>Auri</strong> in the Greek market — from competitive analysis to premium positioning strategy and a three-year budget.";
+
+  // Tutti i proj-pain (0-1 = Erasmus, 2-4 = Aura Wine House)
+  const painBoxes = document.querySelectorAll('.proj-pain');
+  if (painBoxes[0]) {
+    painBoxes[0].querySelector('.proj-pain-lbl').innerHTML = lang === 'it' ? '💡 Problema risolto' : '💡 Problem solved';
+    painBoxes[0].querySelector('p').innerHTML = lang === 'it'
+      ? "Molti studenti rinunciano all'Erasmus per la complessità burocratica. Il sito centralizza tutte le informazioni chiave, riducendo significativamente i passaggi di ricerca e semplificando il processo decisionale."
+      : 'Many students give up on Erasmus due to bureaucratic complexity. The site centralizes all key information, significantly reducing research steps and simplifying the decision-making process.';
+  }
+  if (painBoxes[1]) {
+    painBoxes[1].querySelector('.proj-pain-lbl').innerHTML = lang === 'it' ? '📈 Visione scalabile' : '📈 Scalable vision';
+    painBoxes[1].querySelector('p').innerHTML = lang === 'it'
+      ? "Il framework è stato progettato per essere replicabile e adattabile ad altri atenei, rendendo il modello scalabile oltre Ca' Foscari."
+      : "The framework was designed to be replicable and adaptable to other universities, making the model scalable beyond Ca' Foscari.";
+  }
+  if (painBoxes[2]) {
+    painBoxes[2].querySelector('.proj-pain-lbl').innerHTML = lang === 'it' ? '🎯 Obiettivo' : '🎯 Objective';
+    painBoxes[2].querySelector('p').innerHTML = lang === 'it'
+      ? 'Raggiungere 450.000€ di fatturato nel primo anno attraverso distribuzione selettiva in ristoranti premium, wine bar e isole turistiche come Mykonos e Santorini.'
+      : 'Reach €450,000 in revenue in the first year through selective distribution in premium restaurants, wine bars and tourist islands such as Mykonos and Santorini.';
+  }
+  if (painBoxes[3]) {
+    painBoxes[3].querySelector('.proj-pain-lbl').innerHTML = lang === 'it' ? '🔍 Approccio strategico' : '🔍 Strategic approach';
+    painBoxes[3].querySelector('p').innerHTML = lang === 'it'
+      ? 'Orientamento policentrico, ingresso tramite importatore esclusivo, tre linee di prodotto (Mediterranea · Sparkle · Signature) con pricing differenziato e comunicazione via micro-influencer locali.'
+      : 'Polycentric orientation, entry via exclusive importer, three product lines (Mediterranea · Sparkle · Signature) with differentiated pricing and communication through local micro-influencers.';
+  }
+  if (painBoxes[4]) {
+    painBoxes[4].querySelector('.proj-pain-lbl').innerHTML = lang === 'it' ? '📊 Risultati del piano' : '📊 Plan results';
+    painBoxes[4].querySelector('p').innerHTML = lang === 'it'
+      ? 'Break-even al primo anno con 14.500 bottiglie. Margine netto che cresce dal 41,7% al 51,5% nel triennio grazie a economie di scala e ottimizzazione distributiva.'
+      : 'Break-even in year one with 14,500 bottles. Net margin growing from 41.7% to 51.5% over three years through economies of scale and distribution optimisation.';
+  }
+
+  // Tutti i proj-link (indice 0 = Erasmus, indice 1 = Aura)
+  const projLinks = document.querySelectorAll('.proj-link');
+  if (projLinks[0]) projLinks[0].innerHTML = lang === 'it' ? "Dai un'occhiata al progetto →" : 'Take a look at the project →';
+  if (projLinks[1]) projLinks[1].innerHTML = lang === 'it' ? 'Scarica il piano completo →' : 'Download the full plan →';
+
+  // Metriche Aura Wine House (le 4 label sotto i numeri)
+  const auraMetrics = document.querySelectorAll('#project .proj-inner:last-of-type [style*="letter-spacing"]');
+  const auraMetricData = {
+    it: ['Target anno 1', 'Punti vendita', 'Linee di prodotto', 'Import IT+FR in Grecia'],
+    en: ['Year 1 target', 'Sales points', 'Product lines', 'IT+FR imports in Greece']
+  };
+  auraMetrics.forEach((el, i) => { if (auraMetricData[lang][i]) el.innerHTML = auraMetricData[lang][i]; });
+
+  // Tag Aura Wine House
+  const auraTagData = {
+    it: ['Marketing Internazionale', "SWOT Analysis", "Porter's 5 Forces", 'Hofstede', 'Pricing Strategy', 'Ho.Re.Ca', 'Veneto → Grecia'],
+    en: ['International Marketing', 'SWOT Analysis', "Porter's 5 Forces", 'Hofstede', 'Pricing Strategy', 'Ho.Re.Ca', 'Veneto → Greece']
+  };
+  const auraTags = document.querySelectorAll('#project .proj-inner:last-of-type .exp-tag');
+  auraTags.forEach((el, i) => { if (auraTagData[lang][i]) el.innerHTML = auraTagData[lang][i]; });
+
+  // Skills
+  document.querySelector('#skills .lbl').innerHTML = lang === 'it' ? '05 — Competenze' : '05 — Skills';
+  document.querySelector('#skills .sk-ti').innerHTML = lang === 'it' ? 'Strumenti &amp; Software' : 'Tools &amp; Software';
+  const skillsTtls = document.querySelectorAll('#skills .ttl');
+  if (skillsTtls[0]) skillsTtls[0].innerHTML = lang === 'it' ? 'Skills<br>Tecniche' : 'Technical<br>Skills';
+  if (skillsTtls[1]) skillsTtls[1].innerHTML = lang === 'it' ? 'Lingue &amp;<br>Social' : 'Languages &amp;<br>Social';
+
+  // Language items
+  const langItems = document.querySelectorAll('.lang-it');
+  const langData = {
+    it: [['Italiano', 'Madrelingua'], ['Rumeno', 'Madrelingua'], ['Inglese', 'B2 Certificato']],
+    en: [['Italian', 'Native'], ['Romanian', 'Native'], ['English', 'B2 Certified']]
+  };
+  langItems.forEach((el, i) => {
+    if (i < 3) {
+      const nameNode = el.childNodes[0];
+      const lvEl = el.querySelector('.lang-lv');
+      if (nameNode && nameNode.nodeType === 3) nameNode.textContent = langData[lang][i][0];
+      if (lvEl && !lvEl.querySelector('a')) lvEl.innerHTML = langData[lang][i][1];
+    }
+  });
+
+  // Interests
+  document.querySelector('#interests .lbl').innerHTML = lang === 'it' ? '06 — Personalità' : '06 — Personality';
+  document.querySelector('#interests .ttl').innerHTML = lang === 'it' ? 'Interessi &amp;<br>Passioni' : 'Interests &amp;<br>Passions';
+  const intCards = document.querySelectorAll('.int-card');
+  const intData = {
+    it: [['Viaggi &amp; Fotografia', "Trovo ispirazione nell'esplorare culture diverse e raccontarle visivamente."], ['Moda Sostenibile', 'Gestisco un piccolo progetto su Vinted che unisce estetica e riuso responsabile.'], ['Branding &amp; Lusso', 'Appassionata di brand identity e del mondo luxury.']],
+    en: [['Travel &amp; Photography', 'I find inspiration in exploring different cultures and telling their stories visually.'], ['Sustainable Fashion', 'I manage a small project on Vinted combining aesthetics and responsible reuse.'], ['Branding &amp; Luxury', 'Passionate about brand identity and the luxury world.']]
+  };
+  intCards.forEach((el, i) => {
+    if (intData[lang][i]) {
+      el.querySelector('.int-title').innerHTML = intData[lang][i][0];
+      el.querySelector('.int-text').innerHTML = intData[lang][i][1];
+    }
+  });
+  const quote = document.querySelector('.quote');
+  if (quote) quote.innerHTML = lang === 'it' ? '"La creatività è l\'intelligenza che si diverte"' : '"Creativity is intelligence having fun"';
+
+  // Contact
+  document.querySelector('#contact .lbl').innerHTML = lang === 'it' ? '07 — Contatti' : '07 — Contact';
+  document.querySelector('#contact .ttl').innerHTML = lang === 'it' ? 'Lavoriamo<br><em>insieme?</em>' : 'Shall we work<br><em>together?</em>';
+  const ctLabels = document.querySelectorAll('.ct-lbl');
+  const ctData = { it: ['Telefono', 'Email', 'Sede'], en: ['Phone', 'Email', 'Location'] };
+  ctLabels.forEach((el, i) => { if (ctData[lang][i]) el.innerHTML = ctData[lang][i]; });
+  const ctCta = document.querySelector('.ct-cta');
+  if (ctCta) ctCta.innerHTML = lang === 'it' ? 'Scrivimi una mail →' : 'Send me an email →';
+
+  // Footer
+  const ftC = document.querySelector('footer .ft-c');
+  if (ftC) ftC.innerHTML = lang === 'it' ? 'Marketing &amp; Comunicazione' : 'Marketing &amp; Communication';
+}
+</script>
+</body>
+</html>
